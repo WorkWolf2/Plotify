@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id("xyz.jpenilla.run-paper") version "2.3.1"
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = 'com.minegolem'
@@ -12,10 +13,8 @@ repositories {
         name = "papermc-repo"
         url = "https://repo.papermc.io/repository/maven-public/"
     }
-
     maven { url = "https://maven.enginehub.org/repo/" }
-
-
+    maven { url = "https://jitpack.io" }
 }
 
 dependencies {
@@ -25,13 +24,21 @@ dependencies {
     annotationProcessor 'org.projectlombok:lombok:1.18.32'
 
     // FAWE
-    implementation(platform("com.intellectualsites.bom:bom-newest:1.55")) // Ref: https://github.com/IntellectualSites/bom
+    implementation(platform("com.intellectualsites.bom:bom-newest:1.55"))
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core")
 
     // WORLDGUARD
     compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.1.0-SNAPSHOT'
-}
 
+    // VAULT (optional)
+    compileOnly 'com.github.MilkBowl:VaultAPI:1.7.1'
+
+    // SQLite Driver
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
+
+    // PlaceholderAPI (optional)
+    compileOnly 'me.clip:placeholderapi:2.11.5'
+}
 
 def targetJavaVersion = 21
 java {
@@ -58,4 +65,24 @@ processResources {
     filesMatching('plugin.yml') {
         expand props
     }
+}
+
+shadowJar {
+    archiveClassifier.set('')
+
+    // Include solo le dipendenze necessarie
+    dependencies {
+        include(dependency('org.xerial:sqlite-jdbc:.*'))
+    }
+
+    // Rilocazione per evitare conflitti
+    relocate 'org.sqlite', 'com.minegolem.plotify.libs.sqlite'
+}
+
+build {
+    dependsOn shadowJar
+}
+
+runServer {
+    minecraftVersion("1.20.6")
 }

@@ -1,4 +1,79 @@
 name: Plotify
-version: '1.0-SNAPSHOT'
+version: '${version}'
 main: com.minegolem.plotify.Plotify
 api-version: '1.20'
+depend: [WorldEdit, WorldGuard, FastAsyncWorldEdit]
+softdepend: [Vault, PlaceholderAPI]
+author: MineGolem
+description: Sistema completo di gestione lotti con affitto e WorldGuard
+
+commands:
+  plot:
+    description: Comandi principali per la gestione dei lotti
+    usage: /<command> [args]
+    aliases: [lotto, p]
+  plotadmin:
+    description: Comandi amministrativi per i lotti
+    usage: /<command> [args]
+    aliases: [padmin, pa]
+    permission: plotify.admin
+
+permissions:
+  plotify.*:
+    description: Tutti i permessi di Plotify
+    children:
+      plotify.admin: true
+      plotify.create: true
+      plotify.delete: true
+      plotify.rent: true
+      plotify.manage: true
+      plotify.bypass.maxplots: true
+
+  plotify.admin:
+    description: Accesso ai comandi admin
+    default: op
+
+  plotify.create:
+    description: Permesso di creare lotti
+    default: op
+
+  plotify.delete:
+    description: Permesso di eliminare lotti
+    default: op
+
+  plotify.rent:
+    description: Permesso di affittare lotti
+    default: true
+
+  plotify.manage:
+    description: Permesso di gestire i propri lotti
+    default: true
+
+  plotify.list.others:
+    description: Vedere i lotti di altri giocatori
+    default: op
+
+  plotify.bypass.maxplots:
+    description: Bypassare il limite di lotti
+    default: op
+
+  # Permessi per numero massimo di lotti
+  plotify.maxplots.1:
+    description: Permette di avere 1 lotto
+    default: true
+
+  plotify.maxplots.2:
+    description: Permette di avere 2 lotti
+    default: false
+
+  plotify.maxplots.3:
+    description: Permette di avere 3 lotti
+    default: false
+
+  plotify.maxplots.5:
+    description: Permette di avere 5 lotti
+    default: false
+
+  plotify.maxplots.10:
+    description: Permette di avere 10 lotti
+    default: false
