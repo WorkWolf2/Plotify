@@ -1,0 +1,4 @@
+name: Plotify
+version: '1.0-SNAPSHOT'
+main: com.minegolem.plotify.Plotify
+api-version: '1.20'
